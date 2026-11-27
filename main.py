@@ -1,45 +1,62 @@
-class Car:
-    def __init__(self, brand, model):
-        self.brand = brand
-        self.model = model
-        self._fuel = 0 
+class Transport:
+    def __init__(self, name, speed):
+        self.name = name
+        self.speed = speed
 
-    @property
-    def fuel(self):
-        return self._fuel
-
-    @fuel.setter
-    def fuel(self, amount):
-        if amount < 0:
-            self._fuel = 0
-        else:
-            self._fuel = amount
-
-    def add_fuel(self, amount):
-        self.fuel += amount
-        print(f"Added {amount} liters. Total fuel: {self.fuel} liters.")
-
-    def drive(self, distance):
-        fuel_needed = distance * 0.1
-
-        if self.fuel >= fuel_needed:
-            self.fuel -= fuel_needed
-            print(f"You drove {distance} km. Fuel left: {self.fuel} liters.")
-        else:
-            print("Not enough fuel. Add more fuel t0 67.")
+    def move(self):
+        print(f"{self.name} is moving")
 
     def info(self):
-        print(f"Car brand: {self.brand}")
-        print(f"Model: {self.model}")
-        print(f"Fuel: {self.fuel} liters.")
+        print(f"Transport: {self.name}, Speed: {self.speed} km/h.")
+
+    def __str__(self):
+        return f"{self.name} — {self.speed} km/h"
 
 
-acc = Car("Nexia", 2)
+class Car(Transport):
+    def move(self):
+        print(f"Drive {self.name} on the road")
 
-fuel_amount = int(input("How many liters do you want to add? "))
-acc.add_fuel(fuel_amount)
 
-distance = int(input("How many km do you want to drive? "))
-acc.drive(distance)
+class Bicycle(Transport):
+    def move(self):
+        print(f"Ride {self.name} on the road")
 
-acc.info()
+
+class Plane(Transport):
+    def __init__(self, name, speed, altitude):
+        super().__init__(name, speed)
+        self.altitude = altitude
+
+    def move(self):
+        print(f"Fly {self.name} at an altitude of {self.altitude} meters")
+
+    def info(self):
+        print(
+            f"Transport: {self.name}, Speed: {self.speed} km/h, "
+            f"Altitude: {self.altitude} meters."
+        )
+
+
+class ElectricCar(Car):
+    def __init__(self, name, speed, battery_charge):
+        super().__init__(name, speed)
+        self.battery_charge = battery_charge
+
+    def move(self):
+        super().move()
+        print(f"Battery charge: {self.battery_charge}%")
+
+
+car = Car("Toyota", 180)
+bicycle = Bicycle("Trek", 25)
+plane = Plane("Boeing 747", 900, 11000)
+electric_car = ElectricCar("Tesla", 250, 85)
+
+transports = [car, bicycle, plane, electric_car]
+
+for transport in transports:
+    print(transport)
+    transport.info()
+    transport.move()
+    print()
